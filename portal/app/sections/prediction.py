@@ -1,4 +1,4 @@
-"""6 · Integrated interpretation and gold prediction.
+"""6 · Integrated exploration target.
 
 Brings together what every other section has already produced and predicts where gold is most likely,
 with an estimated depth and structural trend for each target.
@@ -27,7 +27,7 @@ SOURCES = [("remote-sensing", "1 · Remote sensing", "app.remote_sensing"),
            ("magnetic", "2 · Magnetic", "app.magnetic"),
            ("ip", "3 · IP", "app.ip"),
            ("geology", "4 · Geology", "app.geology"),
-           ("geochemistry", "5 · Geochemistry", "app.geochemistry")]
+           ("geochemistry", "5 · Geochemical sampling", "app.geochemistry")]
 METHODS = ["Knowledge-driven (expert weights)", "Data-driven (Random Forest on gold samples)",
            "Average of both"]
 TABS = [("Summary", "summary"), ("Gold prediction", "gold"), ("Remote sensing layers", "remote")]
@@ -152,7 +152,7 @@ def _cache_run():
     run = next(iter(store.Run.list(current_user.id, KEY)), None)
     if run is None:
         run = store.Run.create(current_user.id, KEY)
-        run.write_meta({"state": "done", "label": "integrated prediction"})
+        run.write_meta({"state": "done", "label": "integrated exploration target"})
     return run
 
 
@@ -246,7 +246,7 @@ def _compute(combined, s):
             out["rf"] = {"error": "Needs geochemical data with a gold column."}
         else:
             feats = {k: members[k] for k in members
-                     if ev[k]["source"] != "Geochemistry" and s["weights"].get(k, 0) > 0}
+                     if ev[k]["source"] != "Geochemical sampling" and s["weights"].get(k, 0) > 0}
             out["rf"] = interpret.data_driven(feats, xy, lab, tr, shape)
             out["rf_source"] = src
     rf_prob = out["rf"].get("prob") if out["rf"] and "prob" in out["rf"] else None
@@ -324,7 +324,7 @@ def findings(combined):
             mx = np.nanmax(ds["table"][au])
             corr = r["corr"][au].drop(au)
             pf = [c for c, v in corr.items() if v >= 0.3]
-            out.append(f"Geochemistry ({ds['name']}): {n} samples anomalous in gold "
+            out.append(f"Geochemical sampling ({ds['name']}): {n} samples anomalous in gold "
                        f"(at or above {lim[1]:.3g}), maximum {mx:.3g}"
                        + (f"; pathfinders correlated with Au: {', '.join(pf)}." if pf else "."))
     pts = [d for d in combined["datasets"]["geology"] if d["kind"] == "points"]
@@ -531,7 +531,7 @@ def _overview_figure(combined, opts):
         im = ax.imshow(pred["score"], extent=ext, cmap="inferno", alpha=0.85)
         plt.colorbar(im, ax=ax, shrink=0.75, label="gold prospectivity")
     styles = {"geophysics": ("#1f77b4", 2, "Geophysics"), "geology": ("#2ca02c", 14, "Geology"),
-              "geochem": ("#ff7f0e", 5, "Geochemistry"), "remote": ("#9467bd", 3, "Remote sensing")}
+              "geochem": ("#ff7f0e", 5, "Geochemical sampling"), "remote": ("#9467bd", 3, "Remote sensing")}
     for slot, (col, size, lab) in styles.items():
         xs, ys = [], []
         for d in combined["datasets"].get(slot, []):
@@ -604,7 +604,7 @@ def _report(combined, opts, pred):
     files = "".join(f"<li>{d['name']} ({slot})</li>"
                     for slot, ds in combined["datasets"].items() for d in ds)
     rows = t.to_html(index=False) if t is not None and len(t) else "<p>No targets.</p>"
-    return f"""<html><head><meta charset="utf-8"><title>GeoAI gold prediction report</title></head>
+    return f"""<html><head><meta charset="utf-8"><title>GeoAI integrated exploration target report</title></head>
 <body style="font-family:Arial,sans-serif;max-width:960px;margin:24px auto;color:#222">
 <h1>GeoAI · Gold interpretation &amp; prediction</h1>
 <p>Generated {datetime.now():%Y-%m-%d %H:%M} · coordinates EPSG:{combined['epsg']}</p>

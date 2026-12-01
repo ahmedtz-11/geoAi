@@ -189,12 +189,35 @@ table.data td:not(:first-child){font-family:var(--mono);font-size:.85rem}
 /* ---------------------------------------------------------------- public sections */
 .band{background:#fff;border-top:1px solid var(--line)}
 .band.alt{background:var(--g50)}
-.secrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:0;background:#fff;
+/* six tools divide evenly into three columns, so a row never ends with a gap */
+.secrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:0;background:#fff;
   border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .secrow > div{padding:1.3rem 1.3rem 1.4rem;
   border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .secrow h3{display:flex;align-items:center;gap:.55rem;font-size:1rem;margin-bottom:.45rem}
 .secrow h3 .ico{color:var(--blue);width:1.2rem;height:1.2rem}
+
+/* the disclaimer and the guidance notes ------------------------------------
+   Numbered, because each list is five separate points a reader may want to refer back to, and a
+   coloured top rule tells the two cards apart before the headings are read. */
+.notes{align-items:start}
+.note-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--g700);
+  padding:1.3rem 1.4rem 1.5rem}
+.note-card.warn{border-top-color:var(--red)}
+.note-card.tip{border-top-color:var(--blue)}
+.note-card h3{display:flex;align-items:center;gap:.55rem;font-size:1.02rem;margin:0 0 .9rem}
+.note-card.warn h3 .ico{color:var(--red)}
+.note-card.tip h3 .ico{color:var(--blue)}
+.note-card ol{margin:0;padding-left:0;list-style:none;counter-reset:note}
+.note-card li{counter-increment:note;position:relative;padding-left:2rem;margin-bottom:.75rem;
+  font-size:.93rem;line-height:1.55;color:var(--g700)}
+.note-card li:last-child{margin-bottom:0}
+.note-card li::before{content:counter(note);position:absolute;left:0;top:.1rem;
+  width:1.35rem;height:1.35rem;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--g600);
+  border:1px solid var(--g300)}
+.note-card.warn li::before{color:var(--red);border-color:var(--red)}
+.note-card.tip li::before{color:var(--blue);border-color:var(--blue)}
 .secrow p{font-size:.92rem;color:var(--g600);margin:0}
 
 .plan{background:#fff;border:1px solid var(--line);padding:1.5rem 1.4rem;display:flex;

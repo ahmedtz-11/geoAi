@@ -25,7 +25,7 @@
     <div class="secrow">
       {#
         next version: pit mapping — to release it, put this entry back into the list below,
-        between Geochemistry and Integrated prediction, and make the heading "Seven tools" again:
+        between Geochemical sampling and Integrated exploration target, and make the heading "Seven tools" again:
 
             ('pickaxe', 'Pit mapping',
              'Pit coordinates give the mineralisation trend, what each pit still holds, and where to dig next.'),
@@ -39,9 +39,9 @@
          'One file per line gives inverse model chargeability and resistivity sections in Res2DInv style.'),
         ('rock', 'Geology',
          'Strike and dip readings become structural sets, a stereonet, and the plunge an ore shoot follows.'),
-        ('flask', 'Geochemistry',
+        ('flask', 'Geochemical sampling',
          'Soil assays become thresholds that fit your ground, anomaly zones, and an interpolated surface.'),
-        ('target', 'Integrated prediction',
+        ('target', 'Integrated exploration target',
          'Everything above, combined into one prospectivity map with ranked targets and estimated depths.')] %}
         <div>
           <h3>{{ icon(ic) }} {{ name }}</h3>
@@ -53,6 +53,46 @@
 </section>
 
 <section class="band alt">
+  <div class="wrap">
+    <h2 style="margin-top:0">Before you start</h2>
+    <p class="lede">What {{ BRAND }} can and cannot tell you, and how to give it data worth
+      interpreting.</p>
+    <div class="grid g2 notes">
+      <div class="note-card warn">
+        <h3>{{ icon('alert') }} Disclaimer</h3>
+        <ol>
+          <li>Every target {{ BRAND }} produces is a hypothesis, not a discovery. Nothing here
+            replaces drilling, pitting or trenching.</li>
+          <li>An interpretation is only as good as the survey behind it. Line spacing, coverage and
+            coordinate accuracy set the limit on what any method can resolve.</li>
+          <li>Depth estimates from SPI, Euler and inversion carry real uncertainty — the structural
+            index and the starting model both move them. Read them as ranges, not measurements.</li>
+          <li>Nothing produced here is a mineral resource or reserve statement under JORC,
+            NI 43-101 or any other reporting code.</li>
+          <li>The decisions remain yours. Have a qualified geologist review anything you intend to
+            spend money on.</li>
+        </ol>
+      </div>
+      <div class="note-card tip">
+        <h3>{{ icon('compass') }} Getting a result you can trust</h3>
+        <ol>
+          <li>Put every file in the same coordinate system, and say which one when you upload.
+            Mixing lat/long with UTM is the commonest cause of a map that looks wrong.</li>
+          <li>Upload raw readings rather than a gridded or smoothed product. {{ BRAND }} does its
+            own filtering, and filtering twice takes the anomaly out along with the noise.</li>
+          <li>Keep the survey grid as regular as you can. Interpolation fills in what the lines did
+            not measure, and it fills it in smoothly.</li>
+          <li>Give soil samples a gold column in a stated unit, ppm or ppb. Thresholds and anomaly
+            zones are computed from it.</li>
+          <li>Run the single-method sections first and look at each one, then run section 6. It
+            combines whatever you have already submitted.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
   <div class="wrap">
     <h2 style="margin-top:0">Plans</h2>
     <div class="grid g3">

@@ -23,8 +23,8 @@ SECTIONS = {
     "magnetic": "2 · Magnetic",
     "ip": "3 · IP",
     "geology": "4 · Geology",
-    "geochemistry": "5 · Geochemistry",
-    "prediction": "6 · Integrated gold prediction",
+    "geochemistry": "5 · Geochemical sampling",
+    "prediction": "6 · Integrated exploration target",
     "pit-mapping": "Pit mapping",
 }
 FREE_SECTIONS = ["home", "remote-sensing"]

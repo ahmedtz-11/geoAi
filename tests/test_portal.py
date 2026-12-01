@@ -558,3 +558,28 @@ def test_every_password_field_has_a_show_hide_button(client):
         assert fields, f"no password field found on {url}"
         for fid in fields:
             assert f'aria-controls="{fid}"' in body, f"{fid} on {url} has no show/hide button"
+
+
+# ---------------------------------------------------------------- what the sections are called
+def test_the_sections_are_named_the_way_the_pages_should_show_them(app, client):
+    """The keys stay 'geochemistry' and 'prediction'; only the labels changed. A page that shows a
+    key, or the wording these replaced, has gone round the label map."""
+    email, pw = make_admin(app)
+    client.post("/login", data={"email": email, "password": pw})
+    for url in ["/", "/pricing", "/app/", "/account", "/app/geochemistry", "/app/prediction"]:
+        body = client.get(url).get_data(as_text=True)
+        assert "Geochemistry" not in body, f"{url} still says Geochemistry"
+        for old in ["Integrated prediction", "Integrated gold prediction", "gold prediction"]:
+            assert old not in body, f"{url} still says {old!r}"
+    body = client.get("/app/geochemistry").get_data(as_text=True)
+    assert "Geochemical sampling" in body
+    body = client.get("/app/prediction").get_data(as_text=True)
+    assert "Integrated exploration target" in body
+
+
+def test_the_home_page_carries_the_disclaimer_and_the_guidance(client):
+    body = client.get("/").get_data(as_text=True)
+    assert "Disclaimer" in body and "Getting a result you can trust" in body
+    # five points in each card, and the disclaimer comes before the plans
+    assert body.count('<li>') >= 10
+    assert body.index("Disclaimer") < body.index(">Plans<")

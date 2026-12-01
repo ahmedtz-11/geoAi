@@ -1,4 +1,4 @@
-"""5 · Geochemistry: soil samples with a gold assay, read and interpreted for targeting.
+"""5 · Geochemical sampling: soil samples with a gold assay, read and interpreted for targeting.
 
 Works out where background stops, groups the anomalous samples into zones with their trend and
 extent, says which are worth following up and which are probably a single lucky grain, and keeps the

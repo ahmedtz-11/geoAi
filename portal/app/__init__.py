@@ -29,10 +29,10 @@ SECTIONS = [
     {"key": "geology", "title": "4 · Geology", "icon": "rock", "endpoint": "app.geology",
      "blurb": "Mapping points with lithology, strike and dip, and/or a QDS sheet: lithology map, "
               "favourable host rocks, strike rose, stereonet and structural sets."},
-    {"key": "geochemistry", "title": "5 · Geochemistry", "icon": "flask", "endpoint": "app.geochemistry",
+    {"key": "geochemistry", "title": "5 · Geochemical sampling", "icon": "flask", "endpoint": "app.geochemistry",
      "blurb": "Soil samples with gold assays: anomaly thresholds, populations, interpolated surfaces "
               "and the zones worth following up."},
-    {"key": "prediction", "title": "6 · Integrated gold prediction", "icon": "target", "endpoint": "app.prediction",
+    {"key": "prediction", "title": "6 · Integrated exploration target", "icon": "target", "endpoint": "app.prediction",
      "blurb": "Everything you have submitted in the other sections, combined into one prospectivity "
               "map with ranked targets, estimated depth and trend, and a report."},
     {"key": "pit-mapping", "title": "Pit mapping", "icon": "pickaxe", "endpoint": "app.pit_mapping",

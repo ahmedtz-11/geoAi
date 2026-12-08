@@ -103,8 +103,12 @@ def submit(section_key, work, label="", settings=None, keep_files=True):
 
     used, limit, left = upload_allowance()
     if limit is not None and left <= 0:
-        flash(f"Your plan allows {limit} runs a month and you have used {used}. "
-              f"The count resets on the first of next month.", "error")
+        if limit == 0:
+            flash("Running a section needs a plan. Choose one and your access opens as soon as "
+                  "your payment is confirmed.", "error")
+        else:
+            flash(f"Your plan allows {limit} runs a month and you have used {used}. "
+                  f"The count resets on the first of next month.", "error")
         return redirect(url_for("billing.pricing"))
 
     run = store.Run.create(current_user.id, section_key)

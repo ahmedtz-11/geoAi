@@ -27,7 +27,8 @@ SECTIONS = {
     "prediction": "6 · Integrated exploration target",
     "pit-mapping": "Pit mapping",
 }
-FREE_SECTIONS = ["home", "remote-sensing"]
+# There is no free plan. Someone with no live subscription has no plan and no sections: the
+# workbench shows everything locked and points them at the plans page.
 
 # Built, but held back for the next version. Nothing is deleted: these sections keep their routes,
 # templates and tests, and a plan may still name one in the database. They are simply filtered out
@@ -61,7 +62,7 @@ def _aware(dt):
 class Plan(db.Model):
     __tablename__ = "plans"
     id = db.Column(db.Integer, primary_key=True)
-    code = db.Column(db.String(32), unique=True, nullable=False)        # free, basic, pro
+    code = db.Column(db.String(32), unique=True, nullable=False)        # basic, pro
     name = db.Column(db.String(80), nullable=False)
     price = db.Column(db.Float, nullable=False, default=0.0)
     currency = db.Column(db.String(8), nullable=False, default="TZS")
@@ -136,7 +137,7 @@ class User(UserMixin, db.Model):
     @property
     def plan(self):
         s = self.subscription
-        return s.plan if s else Plan.query.filter_by(code="free").first()
+        return s.plan if s else None
 
     @property
     def plan_name(self):
@@ -154,11 +155,11 @@ class User(UserMixin, db.Model):
         return None if e is None else max((e - now()).days, 0)
 
     def allowed_sections(self):
-        """Which sections this user may open: their plan's, or the free ones when they have no plan."""
+        """Which sections this user may open. No subscription means none of them."""
         if self.is_admin:
             return released(SECTIONS)
         p = self.plan
-        return p.section_list if p else released(FREE_SECTIONS)
+        return p.section_list if p else []
 
     def may_download(self):
         p = self.plan
@@ -171,9 +172,15 @@ class User(UserMixin, db.Model):
             UsageEvent.at >= start).scalar() or 0
 
     def upload_allowance(self):
-        """(used, limit) for this calendar month; limit None means no limit."""
+        """(used, limit) for this calendar month; limit None means no limit.
+
+        No plan means no runs, not unlimited ones. Every section is closed to someone without a
+        subscription anyway, but the allowance must not read as generous on the way there.
+        """
         p = self.plan
-        limit = p.max_uploads_per_month if p and p.max_uploads_per_month else None
+        if p is None:
+            return self.uploads_this_month(), 0
+        limit = p.max_uploads_per_month if p.max_uploads_per_month else None
         return self.uploads_this_month(), limit
 
 
@@ -266,8 +273,6 @@ def audit(actor, action, target="", detail=""):
 
 
 DEFAULT_PLANS = [
-    dict(code="free", name="Free", price=0, period_days=3650, sort=0, can_download=False,
-         max_uploads_per_month=5, sections=",".join(FREE_SECTIONS)),
     dict(code="basic", name="Basic", price=120000, period_days=30, sort=1, can_download=True,
          max_uploads_per_month=50,
          # next version: pit mapping — append ",pit-mapping" here when it is released
@@ -284,5 +289,15 @@ def seed_plans():
         if not Plan.query.filter_by(code=spec["code"]).first():
             db.session.add(Plan(**spec))
             made.append(spec["code"])
+
+    # A database seeded before the free plan was withdrawn still holds its row, and deleting it
+    # would take the payment and subscription history attached to it. Hide it instead: it leaves
+    # the pricing page and the admin's plan picker, and anyone still on it keeps what they have
+    # until it expires.
+    legacy = Plan.query.filter_by(code="free").first()
+    if legacy is not None and legacy.is_public:
+        legacy.is_public = False
+        made.append("free (withdrawn)")
+
     db.session.commit()
     return made

@@ -61,7 +61,7 @@ def users():
     people = query.order_by(User.created_at.desc()).all()
     if show == "paid":
         people = [u for u in people if u.subscription]
-    elif show == "free":
+    elif show == "none":
         people = [u for u in people if not u.subscription]
     elif show == "suspended":
         people = [u for u in people if not u.is_active_account]

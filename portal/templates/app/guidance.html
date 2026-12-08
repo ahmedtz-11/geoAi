@@ -1,0 +1,20 @@
+{% extends "app/layout.html" %}
+{% from "_guidance.html" import guidance_cards with context %}
+
+{% block main %}
+<h1>Before you start</h1>
+<p class="lede">What {{ BRAND }} can and cannot tell you, and how to give it data worth
+  interpreting. The same notes as on the public site, kept here so you can check them mid-run.</p>
+
+{{ guidance_cards() }}
+
+<h2>Where to go next</h2>
+<div class="card">
+  <p class="small muted">Open a section from the list on the left and upload what you have. Each
+    section works on its own, and section 6 combines whatever you have already submitted.</p>
+  <!-- <p class="small muted">If something in a result does not look right, the commonest causes are a
+    mixed coordinate system and an already-filtered input file. Both are covered above.</p>
+  <p class="small muted">Still stuck? Write to
+    <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a>.</p> -->
+</div>
+{% endblock %}

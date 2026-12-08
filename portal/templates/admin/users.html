@@ -7,7 +7,7 @@
   <div style="flex:1;min-width:220px"><label for="q">Search name, email or organisation</label>
     <input id="q" name="q" value="{{ q }}"></div>
   <div><label for="show">Show</label><select id="show" name="show">
-    {% for v, t in [('all','Everyone'),('paid','Paying'),('free','Free only'),('suspended','Suspended')] %}
+    {% for v, t in [('all','Everyone'),('paid','Paying'),('none','No plan'),('suspended','Suspended')] %}
     <option value="{{ v }}" {{ 'selected' if show==v }}>{{ t }}</option>{% endfor %}</select></div>
   <button class="btn sec" type="submit">Filter</button>
 </form>

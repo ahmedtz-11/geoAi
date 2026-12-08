@@ -118,6 +118,15 @@ def home():
     return render_template("app/home.html", section_key="home", section_title="Workbench")
 
 
+@bp.route("/guidance")
+@login_required
+def guidance():
+    """The disclaimer and the data-quality notes, where someone mid-run can reach them. Not gated
+    by plan: it is the same advice the public site carries."""
+    return render_template("app/guidance.html", section_key="guidance",
+                           section_title="Before you start")
+
+
 @bp.route("/vendor/plotly.min.js")
 def plotly_js():
     """Served from the installed plotly package rather than a CDN: the VPS may have no outbound

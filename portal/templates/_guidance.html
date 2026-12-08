@@ -1,0 +1,38 @@
+{#
+  The disclaimer and the guidance notes. One copy, shown on the public home page and on the
+  workbench's own Guidance page, so the two can never drift apart. Edit the wording here.
+#}
+{% macro guidance_cards() %}
+  <div class="grid g2 notes">
+    <div class="note-card warn">
+      <h3>{{ icon('alert') }} Disclaimer</h3>
+      <ol>
+        <li>{{ BRAND }} supports exploration targeting but does not replace drilling to confirm
+          mineralisation.</li>
+        <li>An interpretation is only as good as the survey behind it. Line spacing, coverage and
+          coordinate accuracy set the limit on what any method can resolve.</li>
+        <li>Depth estimates from SPI, Euler and inversion carry real uncertainty — the structural
+          index and the starting model both move them. Read them as ranges, not measurements.</li>
+        <li>Nothing produced here is a mineral resource or reserve statement under JORC,
+          NI 43-101 or any other reporting code.</li>
+        <li>The decisions remain yours. Have a qualified geologist or geophysicist review and
+          validate all {{ BRAND }} technical findings.</li>
+      </ol>
+    </div>
+    <div class="note-card tip">
+      <h3>{{ icon('compass') }} Getting a result you can trust</h3>
+      <ol>
+        <li>Put every file in the same coordinate system, and say which one when you upload.
+          Mixing lat/long with UTM is the commonest cause of a map that looks wrong.</li>
+        <li>Upload raw readings rather than a gridded or smoothed product. {{ BRAND }} does its
+          own filtering, and filtering twice takes the anomaly out along with the noise.</li>
+        <li>Keep the survey grid as regular as you can. Interpolation fills in what the lines did
+          not measure, and it fills it in smoothly.</li>
+        <li>Give soil samples a gold column in a stated unit, ppm or ppb. Thresholds and anomaly
+          zones are computed from it.</li>
+        <li>Run the single-method sections first and look at each one, then run section 6. It
+          combines whatever you have already submitted.</li>
+      </ol>
+    </div>
+  </div>
+{% endmacro %}

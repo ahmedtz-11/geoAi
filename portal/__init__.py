@@ -59,6 +59,8 @@ def create_app(config=None):
         from .app.uploads import ACCEPT_ATTR
         return {"BRAND": app.config["BRAND"], "SUPPORT_EMAIL": app.config["SUPPORT_EMAIL"],
                 "section_name": section_name,
+                "pay": {k: app.config.get("PAY_" + k.upper(), "")
+                        for k in ("method", "number", "name", "bank", "bank_account")},
                 "accept_attr": ACCEPT_ATTR,
                 "accept_text": "CSV, text, Geosoft XYZ (.dat), Excel, GeoTIFF, or a picture of a map."}
 

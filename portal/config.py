@@ -25,13 +25,24 @@ class Config:
     REMEMBER_COOKIE_SECURE = SESSION_COOKIE_SECURE
     PERMANENT_SESSION_LIFETIME = 60 * 60 * 24 * 14
 
-    BRAND = os.environ.get("GEOAI_BRAND", "GeoAI")
+    BRAND = os.environ.get("GEOAI_BRAND", "NexaGold")
     SUPPORT_EMAIL = os.environ.get("GEOAI_SUPPORT_EMAIL", "support@example.com")
     CURRENCY = os.environ.get("GEOAI_CURRENCY", "TZS")
 
     # payment gateway: left off until the client's merchant account exists (see portal/billing.py)
     PAYMENT_PROVIDER = os.environ.get("GEOAI_PAYMENT_PROVIDER", "manual")
     PAYMENT_WEBHOOK_SECRET = os.environ.get("GEOAI_PAYMENT_WEBHOOK_SECRET", "")
+
+    # Where subscribers send money while payment is taken by hand. These are deliberately blank:
+    # the pages say the details are not published yet rather than print a number nobody checked,
+    # because a wrong till number means someone's money goes to a stranger. Set them here or in
+    # the environment before going live.
+    PAY_METHOD = os.environ.get("GEOAI_PAY_METHOD", "Lipa Namba")
+    PAY_NUMBER = os.environ.get("GEOAI_PAY_NUMBER", "")
+    PAY_NAME = os.environ.get("GEOAI_PAY_NAME", "")
+    # optional second route, shown only when both are set
+    PAY_BANK = os.environ.get("GEOAI_PAY_BANK", "")
+    PAY_BANK_ACCOUNT = os.environ.get("GEOAI_PAY_BANK_ACCOUNT", "")
 
 
 def check(app):

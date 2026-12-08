@@ -10,12 +10,12 @@
     <h2 style="margin-top:0">Subscription</h2>
     {% set s = current_user.subscription %}
     <p style="font-size:1.25rem;font-weight:700;margin:.2rem 0">{{ current_user.plan_name }}
-      {% if s %}<span class="tag ok">active</span>{% else %}<span class="tag no">free</span>{% endif %}</p>
+      {% if s %}<span class="tag ok">active</span>{% else %}<span class="tag no">no plan</span>{% endif %}</p>
     {% if s %}
       <p class="small">Runs until <b>{{ s.ends_at.strftime('%d %B %Y') }}</b> — {{ s.days_left }} day(s) left.</p>
       {% if s.days_left <= 7 %}<div class="flash error">Your subscription ends soon. Renew to keep access.</div>{% endif %}
     {% else %}
-      <p class="small muted">You are on the free plan. Subscribe to open the other sections and download results.</p>
+      <p class="small muted">You have no plan yet. Choose one to open the sections and download results.</p>
     {% endif %}
     <p class="small">Sections you can open:<br>
       {% for s2 in current_user.allowed_sections() if s2 != 'home' %}<span class="tag ok">{{ section_name(s2) }}</span> {% endfor %}</p>

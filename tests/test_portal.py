@@ -48,14 +48,17 @@ def make_admin(app, email="boss@example.com", pw="another-long-pass-7"):
 
 
 # ---------------------------------------------------------------- accounts
-def test_a_new_account_is_free_and_sees_only_the_free_sections(app, client):
+def test_a_new_account_has_no_plan_and_no_sections(app, client):
+    """There is no free tier. A new account can sign in and look around, and nothing else until
+    a plan is paid for."""
     assert signup(client).status_code == 200
     with app.app_context():
         u = User.query.filter_by(email="geo@example.com").first()
-        assert u.plan.code == "free"
+        assert u.plan is None
         assert u.subscription is None
-        assert u.allowed_sections() == ["home", "remote-sensing"]
+        assert u.allowed_sections() == []
         assert u.may_download() is False
+        assert u.upload_allowance() == (0, 0)      # no plan means no runs, not unlimited
         assert u.password_hash != "a-long-password-9" and u.check_password("a-long-password-9")
 
 
@@ -111,8 +114,8 @@ def test_activating_a_plan_opens_its_sections_and_expires_on_time(app, client):
         db.session.commit()
         u = User.query.filter_by(email="geo@example.com").first()
         assert u.subscription is None, "an expired subscription must stop counting"
-        assert u.plan.code == "free" and not u.may_download()
-        assert u.allowed_sections() == ["home", "remote-sensing"]
+        assert u.plan is None and not u.may_download()
+        assert u.allowed_sections() == []
 
 
 def test_renewing_the_same_plan_adds_days_rather_than_stacking(app):
@@ -158,9 +161,9 @@ def test_a_stranger_is_sent_to_sign_in_not_into_a_section(client):
 def test_a_plan_decides_which_sections_open(app, client):
     """The whole subscription model rests on this: a section the plan does not include has no route
     the person can reach, in the same application that holds their session."""
-    signup(client)                                        # lands on Free
-    assert client.get("/app/remote-sensing").status_code == 200
-    for closed in ("/app/magnetic", "/app/ip", "/app/geochemistry", "/app/prediction"):
+    signup(client)                                        # no plan yet: nothing is open
+    for closed in ("/app/remote-sensing", "/app/magnetic", "/app/ip", "/app/geochemistry",
+                   "/app/prediction"):
         r = client.get(closed)
         assert r.status_code == 302 and "/pricing" in r.headers["Location"], closed
 
@@ -313,7 +316,8 @@ def test_seed_plans_is_safe_to_run_twice(app):
     with app.app_context():
         before = Plan.query.count()
         assert seed_plans() == []
-        assert Plan.query.count() == before == 3
+        assert Plan.query.count() == before == 2          # basic and pro; there is no free plan
+        assert {p.code for p in Plan.query.all()} == {"basic", "pro"}
 
 
 def test_every_section_has_a_route_and_a_plan_can_name_it(app):
@@ -361,9 +365,14 @@ def test_a_draft_is_not_mistaken_for_a_run(app):
 
 def test_the_monthly_run_cap_is_enforced(app, client):
     """A plan's upload allowance has to actually stop a run, or the tier means nothing."""
+    from portal.billing import activate
     from portal.models import UsageEvent
-    signup(client)                                    # Free: 5 runs a month
+    signup(client)
     with app.app_context():
+        u = User.query.filter_by(email="geo@example.com").first()
+        basic = Plan.query.filter_by(code="basic").first()
+        basic.max_uploads_per_month = 5               # a small cap, so the test is quick
+        activate(u, basic, by="admin")
         u = User.query.filter_by(email="geo@example.com").first()
         used, limit = u.upload_allowance()
         assert (used, limit) == (0, 5)
@@ -583,3 +592,84 @@ def test_the_home_page_carries_the_disclaimer_and_the_guidance(client):
     # five points in each card, and the disclaimer comes before the plans
     assert body.count('<li>') >= 10
     assert body.index("Disclaimer") < body.index(">Plans<")
+
+
+# ---------------------------------------------------------------- no free plan
+def test_the_pricing_page_offers_exactly_two_paid_plans(client):
+    body = client.get("/pricing").get_data(as_text=True)
+    assert "Basic" in body and "Professional" in body
+    assert ">Free<" not in body and "No charge" not in body
+    assert "Included with every account" not in body
+
+
+def test_a_legacy_free_plan_is_hidden_rather_than_deleted(app):
+    """Someone's database was seeded before the free plan was withdrawn. Its row carries their
+    payment history, so seeding hides it instead of dropping it."""
+    with app.app_context():
+        from portal.models import Plan, seed_plans
+        db.session.add(Plan(code="free", name="Free", price=0, period_days=3650,
+                            sections="home,remote-sensing", is_public=True))
+        db.session.commit()
+        assert "free (withdrawn)" in seed_plans()
+        legacy = Plan.query.filter_by(code="free").first()
+        assert legacy is not None, "the row must survive, for the history hanging off it"
+        assert legacy.is_public is False
+    assert "Free" not in client_get_pricing(app)
+
+
+def client_get_pricing(app):
+    return app.test_client().get("/pricing").get_data(as_text=True)
+
+
+# ---------------------------------------------------------------- guidance page
+def test_the_workbench_has_a_guidance_page_with_the_same_words_as_the_home_page(app, client):
+    """One source for the disclaimer, so the public promise and the in-product note cannot drift."""
+    signup(client)
+    page = client.get("/app/guidance")
+    assert page.status_code == 200
+    body = page.get_data(as_text=True)
+    assert "Disclaimer" in body and "Getting a result you can trust" in body
+
+    home = client.get("/").get_data(as_text=True)
+    for line in ["does not replace drilling to confirm", "Mixing lat/long with UTM",
+                 "NI 43-101"]:
+        assert line in body and line in home, line
+
+    # and it is reachable from the rail, straight after Overview
+    rail = client.get("/app/").get_data(as_text=True)
+    assert "/app/guidance" in rail
+    assert rail.index("/app/guidance") > rail.index("/app/")
+
+
+def test_the_guidance_page_is_open_to_someone_with_no_plan(client):
+    signup(client)
+    assert client.get("/app/guidance").status_code == 200
+    assert client.get("/app/remote-sensing").status_code == 302     # a section still is not
+
+
+# ---------------------------------------------------------------- paying
+def test_the_plans_page_says_how_to_pay(client):
+    body = client.get("/pricing").get_data(as_text=True)
+    assert "How to pay" in body
+    assert "Lipa Namba" in body
+    # nothing is configured in the tests, so it must say so rather than print a number
+    assert "not published yet" in body
+
+
+def test_configured_payment_details_are_shown(app):
+    app.config["PAY_NUMBER"] = "123456"
+    app.config["PAY_NAME"] = "Test Account Ltd"
+    body = app.test_client().get("/pricing").get_data(as_text=True)
+    assert "123456" in body and "Test Account Ltd" in body
+    assert "not published yet" not in body
+
+
+# ---------------------------------------------------------------- the accent colour
+def test_no_blue_is_left_in_the_stylesheets():
+    import pathlib
+    root = pathlib.Path(__file__).resolve().parents[1] / "portal" / "static"
+    for name in ["style.css", "app.css"]:
+        text = (root / name).read_text(encoding="utf-8")
+        assert "--blue" not in text, f"{name} still defines or uses a blue token"
+        for old in ["#0a3bd4", "#0730a6", "#4f78ef", "#edf1fd"]:
+            assert old not in text, f"{name} still contains {old}"

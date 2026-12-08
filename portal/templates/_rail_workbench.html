@@ -2,6 +2,8 @@
 <nav class="rail-nav">
   <a href="{{ url_for('app.home') }}" class="{{ 'on' if section_key == 'home' }}">
     {{ icon('home') }}<span class="tx">Overview</span></a>
+  <a href="{{ url_for('app.guidance') }}" class="{{ 'on' if section_key == 'guidance' }}">
+    {{ icon('info') }}<span class="tx">Before you start</span></a>
 </nav>
 
 <div class="rail-group">Sections</div>

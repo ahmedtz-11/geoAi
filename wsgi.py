@@ -18,7 +18,8 @@ app = create_app()
 def admin_user(email, password, name):
     """Create the first administrator, or reset an existing one's password."""
     u = create_admin(app, email, password, name)
-    click.echo(f"{u.email} is an administrator.")
+    # click.echo(f"{u.email} is an administrator.")
+    click.echo("Administrator account saved.")
 
 
 @app.cli.command("show-config")

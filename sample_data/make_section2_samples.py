@@ -85,7 +85,7 @@ def magnetics():
         for ee, f in zip(e, tmi(e, np.full_like(e, n))):
             rows.append(f"{ee:10.1f} {n:11.1f} {f:10.2f}")
     with open(os.path.join(OUT, "magnetics_tmi.dat"), "w") as fh:
-        fh.write("/ GeoAI synthetic ground magnetic survey, UTM 36S (EPSG:32736)\n/ X Y MAG_nT\n")
+        fh.write("/ NexaGold synthetic ground magnetic survey, UTM 36S (EPSG:32736)\n/ X Y MAG_nT\n")
         fh.write("\n".join(rows) + "\n")
 
 

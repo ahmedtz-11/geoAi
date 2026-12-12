@@ -1,4 +1,4 @@
-"""Offline tests for the GeoAI core (no internet needed).  Run:  python -m pytest tests"""
+"""Offline tests for the NexaGold core (no internet needed).  Run:  python -m pytest tests"""
 import os
 import sys
 

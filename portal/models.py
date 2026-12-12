@@ -1,4 +1,4 @@
-"""Accounts, plans and subscriptions for the GeoAI portal.
+"""Accounts, plans and subscriptions for the NexaGold portal.
 
 One idea runs through this file: a plan is data, not code. Which sections a subscriber may open and
 whether they may download results are rows in the database, so the client can add a tier or change what

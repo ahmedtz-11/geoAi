@@ -585,7 +585,7 @@ def deliver(run, kind, name, args):
             combined["grid"][0], combined["epsg"]), "gold_prediction.tif", "image/tiff")
     if kind == "html" and name == "report":
         return base.send_bytes(_report(combined, opts, pred).encode("utf-8"),
-                               "geoai_gold_report.html", "text/html")
+                               "nexagold_gold_report.html", "text/html")
     abort(404)
 
 
@@ -604,9 +604,9 @@ def _report(combined, opts, pred):
     files = "".join(f"<li>{d['name']} ({slot})</li>"
                     for slot, ds in combined["datasets"].items() for d in ds)
     rows = t.to_html(index=False) if t is not None and len(t) else "<p>No targets.</p>"
-    return f"""<html><head><meta charset="utf-8"><title>GeoAI integrated exploration target report</title></head>
+    return f"""<html><head><meta charset="utf-8"><title>NexaGold integrated exploration target report</title></head>
 <body style="font-family:Arial,sans-serif;max-width:960px;margin:24px auto;color:#222">
-<h1>GeoAI · Gold interpretation &amp; prediction</h1>
+<h1>NexaGold · Gold interpretation &amp; prediction</h1>
 <p>Generated {datetime.now():%Y-%m-%d %H:%M} · coordinates EPSG:{combined['epsg']}</p>
 <h2>Data</h2><ul>{files}</ul>
 <h2>Key findings</h2><ul>{''.join(f'<li>{f}</li>' for f in findings(combined))}</ul>

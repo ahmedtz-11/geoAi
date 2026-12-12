@@ -23,7 +23,7 @@ def password_problem(pw):
         return "Use at least 10 characters."
     if pw.isdigit() or pw.isalpha():
         return "Mix letters with numbers or punctuation."
-    if pw.lower() in ("password12", "geoai12345", "1234567890"):
+    if pw.lower() in ("password12", "nexagold12345", "1234567890"):
         return "That password is too easy to guess."
     return None
 

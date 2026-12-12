@@ -26,7 +26,7 @@ def take_upload(section_key, field="file", multiple=False):
             continue
         name = secure_filename(f.filename) or "upload"
         if "." not in name or name.rsplit(".", 1)[1].lower() not in uploads.ACCEPT:
-            flash(f"{f.filename}: GeoAI does not read that kind of file. "
+            flash(f"{f.filename}: NexaGold does not read that kind of file. "
                   f"Accepted: {', '.join(uploads.ACCEPT)}.", "error")
             continue
         store.add_draft(current_user.id, section_key, name, f.read(), replace=not multiple and kept == 0)

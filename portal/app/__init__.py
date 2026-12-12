@@ -1,4 +1,4 @@
-"""The workbench: the seven GeoAI sections, served by the same Flask application as the portal.
+"""The workbench: the seven NexaGold sections, served by the same Flask application as the portal.
 
 There is no gate any more. The sections are routes behind @login_required in the application that owns
 the session, so a person who may not open a section simply has no route to it — nothing is signed,

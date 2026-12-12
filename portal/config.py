@@ -38,8 +38,8 @@ class Config:
     # because a wrong till number means someone's money goes to a stranger. Set them here or in
     # the environment before going live.
     PAY_METHOD = os.environ.get("GEOAI_PAY_METHOD", "Lipa Namba")
-    PAY_NUMBER = os.environ.get("GEOAI_PAY_NUMBER", "")
-    PAY_NAME = os.environ.get("GEOAI_PAY_NAME", "")
+    PAY_NUMBER = os.environ.get("GEOAI_PAY_NUMBER", "359333298")
+    PAY_NAME = os.environ.get("GEOAI_PAY_NAME", "NEXAGOLD ENTERPRISE")
     # optional second route, shown only when both are set
     PAY_BANK = os.environ.get("GEOAI_PAY_BANK", "")
     PAY_BANK_ACCOUNT = os.environ.get("GEOAI_PAY_BANK_ACCOUNT", "")

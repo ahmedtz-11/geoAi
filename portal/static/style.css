@@ -1035,7 +1035,7 @@ table.data td:not(:first-child) {
 }
 .paygrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
 }
 .paysteps {
   padding: 1.25rem 1.4rem;
@@ -1062,15 +1062,16 @@ table.data td:not(:first-child) {
   margin: 0;
 }
 .payacct dt {
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: var(--g600);
+  color: var(--g900);
   margin-bottom: 0.15rem;
 }
 .payacct dd {
   margin: 0 0 0.9rem;
-  font-size: 0.97rem;
-  color: var(--ink);
+  font-size: 1rem;
+  color: var(--gold-mid);
+  font-weight: 500;
 }
 .payacct dd:last-of-type {
   margin-bottom: 0.9rem;

@@ -15,7 +15,7 @@ from sklearn.cluster import KMeans
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
 
-st.set_page_config(page_title="GeoAI Platform", layout="wide")
+st.set_page_config(page_title="NexaGold Platform", layout="wide")
 MAX_MB = 50  # per file; data lives in memory only and is dropped when the session ends
 
 
@@ -60,7 +60,7 @@ def fig_to_png(fig):
 
 
 # ---------- UI: upload ----------
-st.title("GeoAI Platform")
+st.title("NexaGold Platform")
 st.caption("Upload data, pick a tool, get results. Nothing is stored: refresh to reset.")
 
 files = st.sidebar.file_uploader(
@@ -211,7 +211,7 @@ st.plotly_chart(f3, use_container_width=True)
 grid_df = pd.DataFrame({"x": XI.ravel(), "y": YI.ravel(), "value": field.ravel()}).dropna()
 rows = table.head(50).to_html(index=False) if table is not None else ""
 report = f"""<html><body style="font-family:Arial;max-width:900px;margin:auto">
-<h1>GeoAI Report</h1><p>Generated {datetime.now():%Y-%m-%d %H:%M}</p>
+<h1>NexaGold Report</h1><p>Generated {datetime.now():%Y-%m-%d %H:%M}</p>
 <h2>{title}</h2><pre>{summary}</pre>
 <h3>Parameters</h3><pre>{params}</pre>
 <img src="data:image/png;base64,{base64.b64encode(png).decode()}" style="width:100%">

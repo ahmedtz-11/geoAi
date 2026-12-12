@@ -1,4 +1,4 @@
-"""GeoAI: the public site, accounts and subscriptions, the admin dashboard, and the workbench itself.
+"""NexaGold: the public site, accounts and subscriptions, the admin dashboard, and the workbench itself.
 
 One Flask application serves all of it, so a section of the workbench is an ordinary route behind
 @login_required rather than a second server that has to be told who is signed in.
@@ -124,8 +124,11 @@ def create_app(config=None):
         except OSError:
             pass
         return render_template("error.html", code=500,
-                               message="Something went wrong on the server. The details were "
-                                       "written to data/last-error.log."), 500
+                               message="Something went wrong on the server. Please contact "
+                                       "system administrator."), 500
+    # return render_template("error.html", code=500,
+    #                                message="Something went wrong on the server. The details were "
+    #                                        "written to data/last-error.log."), 500
 
     with app.app_context():
         db.create_all()

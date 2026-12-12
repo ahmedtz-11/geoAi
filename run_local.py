@@ -32,7 +32,7 @@ def main():
     create_admin(app, ADMIN_EMAIL, ADMIN_PASSWORD, "Local Admin")
 
     print("\n" + "=" * 68)
-    print(f"  GeoAI        http://localhost:{PORT}")
+    print(f"  NexaGold        http://localhost:{PORT}")
     print(f"  Workbench    http://localhost:{PORT}/app/")
     print(f"  Admin        http://localhost:{PORT}/admin")
     print(f"  Sign in as   {ADMIN_EMAIL}  /  {ADMIN_PASSWORD}")

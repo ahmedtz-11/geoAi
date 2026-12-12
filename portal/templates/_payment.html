@@ -7,20 +7,6 @@
   <section class="paybox">
     <h2>{{ icon('card') }} {{ heading }}</h2>
     <div class="paygrid">
-      <div class="paysteps">
-        <ol>
-          <li>Open your mobile money menu and choose <strong>Lipa kwa Simu</strong>, then
-            <strong>{{ pay.method or 'Lipa Namba' }}</strong>.</li>
-          <li>Enter the number shown here and the price of the plan you want.</li>
-          <li>Confirm with your PIN and keep the confirmation SMS.</li>
-          <li>Use <strong>the email address on your account</strong> as the reference, so your
-            payment can be matched to you.</li>
-          <li>Come back and press <strong>Choose</strong> on your plan to tell us you have paid.
-            Your access opens once the payment is confirmed, and your account page shows the new
-            expiry date.</li>
-        </ol>
-      </div>
-
       <div class="payacct">
         {% if pay.number and pay.name %}
           <dl>
@@ -43,9 +29,27 @@
               <p class="small">Write to <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a>
                 and we will send you the account to pay into.</p>
             </div>
+
+            <!-- <img src="" alt=""> -->
+            <!-- <img src="{{ url_for('static', filename='lipa-namba-nexagold.jpeg') }}" alt="Lipa Namba - 359333298 (NexaGold Enterprise)"> -->
           </div>
         {% endif %}
       </div>
+
+      <div class="paysteps">
+        <ol>
+          <li>Open your mobile money menu and choose <strong>Lipa kwa Simu</strong>, then
+            <strong>{{ pay.method or 'Lipa Namba' }}</strong>.</li>
+          <li>Enter the number shown here and the price of the plan you want.</li>
+          <li>Confirm with your PIN and keep the confirmation SMS.</li>
+          <li>Use <strong>the email address on your account</strong> as the reference, so your
+            payment can be matched to you.</li>
+          <li>Come back and press <strong>Choose</strong> on your plan to tell us you have paid.
+            Your access opens once the payment is confirmed, and your account page shows the new
+            expiry date.</li>
+        </ol>
+      </div>
+
     </div>
   </section>
 {% endmacro %}

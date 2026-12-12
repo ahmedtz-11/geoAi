@@ -17,7 +17,7 @@ from PIL import Image
 ESRI_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
 ESRI_ATTRIBUTION = "Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
 TILE = 256
-_HEADERS = {"User-Agent": "GeoAI-Platform/0.2 (geological research tool)"}
+_HEADERS = {"User-Agent": "NexaGold-Platform/0.2 (geological research tool)"}
 
 
 # ---------- Web-Mercator tile maths ----------

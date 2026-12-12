@@ -192,7 +192,7 @@ def _image_fields(slot, info, survey, aoi_bounds):
     if slot in ("geophysics", "remote"):
         out.append(field("scale", "Colour scale of the picture", "select", imagegrid.SCALES,
                          imagegrid.SCALES[0],
-                         "Lets GeoAI turn the colours back into relative values (0 = low, 1 = high).",
+                         "Lets NexaGold turn the colours back into relative values (0 = low, 1 = high).",
                          width="full"))
         if slot == "geophysics":
             out.append(field("survey", "What the map shows", "select", geophysics.SURVEYS,

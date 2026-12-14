@@ -9,7 +9,7 @@ same two actions either way and a target that moves under the cursor is a nuisan
 {% set slides = [
   {'img': 'nexa.png',
 'head': 'NexaGold',
-'body': 'Geoscience Intelligence for Gold Exploration'},
+'body': 'Geoscience Intelligence for Gold Exploration <br><br>Integration - Processing - Interpretation - Target Generation'},
 {'img': 'gold-bg.jpg',
 'head': 'Find gold in the data you already have',
 'body': 'Exploration generates more data than most teams can fully interpret. ' ~ BRAND ~
@@ -32,7 +32,7 @@ usual time.'}
       {% for s in slides %}
       <div class="hero-slide{{ ' on' if loop.first }}" {% if not loop.first %} aria-hidden="true" {% endif %}>
         <h1>{{ s.head }}</h1>
-        <p>{{ s.body }}</p>
+        <p>{{ s.body | safe }}</p>
       </div>
       {% endfor %}
     </div>

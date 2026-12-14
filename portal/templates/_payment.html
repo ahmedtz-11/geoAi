@@ -1,55 +1,60 @@
 {#
-  How to pay, and where to send it. Shown on the plans page and on the confirm page for a plan.
-  The account details come from the configuration (PAY_* in portal/config.py), so they are set in
-  one place; until they are set, the card says so rather than printing a number nobody has checked.
+How to pay, and where to send it. Shown on the plans page and on the confirm page for a plan.
+The account details come from the configuration (PAY_* in portal/config.py), so they are set in
+one place; until they are set, the card says so rather than printing a number nobody has checked.
 #}
 {% macro payment_details(heading="How to pay") %}
-  <section class="paybox">
-    <h2>{{ icon('card') }} {{ heading }}</h2>
-    <div class="paygrid">
-      <div class="payacct">
-        {% if pay.number and pay.name %}
-          <dl>
-            <dt>{{ pay.method or 'Lipa Namba' }}</dt>
-            <dd class="num">{{ pay.number }}</dd>
-            <dt>Account name</dt>
-            <dd>{{ pay.name }}</dd>
-            {% if pay.bank and pay.bank_account %}
-              <dt>Bank transfer</dt>
-              <dd>{{ pay.bank }}<br><span class="num">{{ pay.bank_account }}</span></dd>
-            {% endif %}
-          </dl>
-          <p class="small muted">Check the account name on your phone before you confirm. It should
-            read exactly as above.</p>
-        {% else %}
-          <div class="paywarn">
-            {{ icon('alert') }}
-            <div>
-              <strong>Payment details are not published yet.</strong>
-              <p class="small">Write to <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a>
-                and we will send you the account to pay into.</p>
-            </div>
-
-            <!-- <img src="" alt=""> -->
-            <!-- <img src="{{ url_for('static', filename='lipa-namba-nexagold.jpeg') }}" alt="Lipa Namba - 359333298 (NexaGold Enterprise)"> -->
-          </div>
+<section class="paybox">
+  <h2>{{ icon('card') }} {{ heading }}</h2>
+  <div class="paygrid">
+    <div class="payacct">
+      {% if pay.number and pay.name %}
+      <dl>
+        <img src="{{ url_for('static', filename='lipa-namba-nexagold.jpeg') }}" alt="Lipa Namba - 359333298 (NexaGold Enterprise)">
+        <dt>{{ pay.method or 'Lipa Namba' }}</dt>
+        <dd class="num">{{ pay.number }}</dd>
+        <dt>Account name</dt>
+        <dd>{{ pay.name }} (M-PESA)</dd>
+        {% if pay.bank and pay.bank_account %}
+        <dt>Bank transfer</dt>
+        <dd>{{ pay.bank }}<br><span class="num">{{ pay.bank_account }}</span></dd>
         {% endif %}
-      </div>
+      </dl>
+      <p class="small muted">Check the account name on your phone before you confirm. It should
+        read exactly as above.</p>
+      {% else %}
+      <div class="paywarn">
+        {{ icon('alert') }}
+        <div>
+          <strong>Payment details are not published yet.</strong>
+          <p class="small">Write to <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a>
+            and we will send you the account to pay into.</p>
+        </div>
 
-      <div class="paysteps">
-        <ol>
-          <li>Open your mobile money menu and choose <strong>Lipa kwa Simu</strong>, then
-            <strong>{{ pay.method or 'Lipa Namba' }}</strong>.</li>
-          <li>Enter the number shown here and the price of the plan you want.</li>
-          <li>Confirm with your PIN and keep the confirmation SMS.</li>
-          <li>Use <strong>the email address on your account</strong> as the reference, so your
-            payment can be matched to you.</li>
-          <li>Come back and press <strong>Choose</strong> on your plan to tell us you have paid.
-            Your access opens once the payment is confirmed, and your account page shows the new
-            expiry date.</li>
-        </ol>
+        <!-- <img src="" alt=""> -->
+        <!-- <img src="{{ url_for('static', filename='lipa-namba-nexagold.jpeg') }}" alt="Lipa Namba - 359333298 (NexaGold Enterprise)"> -->
       </div>
+      {% endif %}
+    </div>
+
+    <div class="paysteps">
+      <ol>
+        <!-- <li>Open your mobile money menu and choose <strong>Lipa kwa Simu</strong>, then
+            <strong>{{ pay.method or 'Lipa Namba' }}</strong>.</li> -->
+        <li>Open your Mobile Money menu.</li>
+        <li>Go to <strong>Lipa Kwa Simu</strong>, then choose <strong>TanQR</strong></li>
+        <li>Enter the Merchant number <strong>(Lipa Namba)</strong></li>
+        <li>Enter the amount according to the plan you want.</li>
+        <li>Confirm the transaction by entering your PIN</li>
+        <li>After you confirm, you will receive transaction SMS. Send that SMS to us on this <strong><a
+              href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a> or +255772136157</strong>, so we can
+          confirm your payment.</li>
+        <li>After that, go back and Login to your account and start to use. Your access will open once the payment is
+          confirmed.</li>
+      </ol>
 
     </div>
-  </section>
+
+  </div>
+</section>
 {% endmacro %}

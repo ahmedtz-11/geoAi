@@ -19,7 +19,8 @@ are probably a single lucky grain, and keeps everything for the integrated explo
 {{ upload_step(items, section, 1, "Upload the samples",
    note="One row per sample. Needed: easting and northing (or longitude and latitude) and the gold
    assay. A sample ID column is used if there is one. Values like <0.01 or a negative code are read
-   as below detection. There is a sample in sample_data/soil_gold.xlsx.") }}
+   as below detection.") }}
+    <!-- There is a sample in sample_data/soil_gold.xlsx. -->
 
 <form method="post" action="{{ url_for('app.geochemistry') }}">
   <input type="hidden" name="do" value="submit">
